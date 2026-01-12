@@ -1,0 +1,283 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #0a0a0a;
+  color: #ffffff;
+  min-height: 100vh;
+  padding: 40px 20px;
+  line-height: 1.6;
+}
+
+.app {
+  max-width: 600px;
+  margin: 0 auto;
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 
+    0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+h1 {
+  background: #000;
+  padding: 40px 30px;
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  border-bottom: 1px solid #333;
+}
+
+.stats {
+  background: #1a1a1a;
+  padding: 25px 30px;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 400;
+  opacity: 0.8;
+  border-bottom: 1px solid #333;
+}
+
+.add-form {
+  display: flex;
+  padding: 35px 30px;
+  gap: 16px;
+  background: #1a1a1a;
+  border-bottom: 1px solid #333;
+}
+
+.add-form input {
+  flex: 1;
+  padding: 16px 20px;
+  font-size: 16px;
+  background: #000;
+  color: #fff;
+  border: 1px solid #444;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+  outline: none;
+  font-family: inherit;
+}
+
+.add-form input:focus {
+  border-color: #fff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
+}
+
+.add-form button {
+  padding: 16px 24px;
+  font-size: 15px;
+  font-weight: 500;
+  background: #fff;
+  color: #000;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+.add-form button:hover {
+  background: #f0f0f0;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 25px rgba(255, 255, 255, 0.15);
+}
+
+.todo-list {
+  list-style: none;
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+.todo {
+  display: flex;
+  align-items: center;
+  padding: 25px 30px;
+  border-bottom: 1px solid #333;
+  transition: all 0.2s ease;
+}
+
+.todo:hover {
+  background: #222;
+}
+
+.todo.completed {
+  opacity: 0.6;
+}
+
+.todo.completed span {
+  text-decoration: line-through;
+}
+
+.todo input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin-right: 20px;
+  accent-color: #fff;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.todo span {
+  flex: 1;
+  font-size: 16px;
+  color: #fff;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  opacity: 0;
+  transition: all 0.2s ease;
+}
+
+.todo:hover .actions {
+  opacity: 1;
+}
+
+.actions button {
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.actions button:first-child {
+  background: transparent;
+  color: #ccc;
+  border-color: #444;
+}
+
+.actions button:first-child:hover {
+  background: #333;
+  color: #fff;
+  border-color: #666;
+}
+
+.actions button:last-child {
+  background: transparent;
+  color: #ff6b6b;
+  border-color: #ff6b6b;
+}
+
+.actions button:last-child:hover {
+  background: #ff6b6b;
+  color: #000;
+}
+
+.edit-form {
+  display: flex;
+  gap: 12px;
+  padding: 20px 30px;
+  background: #222;
+  flex-wrap: wrap;
+}
+
+.edit-form input {
+  flex: 1;
+  padding: 16px 20px;
+  font-size: 16px;
+  background: #000;
+  color: #fff;
+  border: 1px solid #444;
+  border-radius: 10px;
+  outline: none;
+  font-family: inherit;
+  min-width: 200px;
+}
+
+.edit-form input:focus {
+  border-color: #fff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
+}
+
+.edit-form button {
+  padding: 16px 20px;
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: inherit;
+  flex-shrink: 0;
+}
+
+.edit-form button:first-child {
+  background: #fff;
+  color: #000;
+  border: none;
+}
+
+.edit-form button:first-child:hover {
+  background: #f0f0f0;
+}
+
+.edit-form button:last-child {
+  background: transparent;
+  color: #aaa;
+  border: 1px solid #555;
+}
+
+.edit-form button:last-child:hover {
+  background: #333;
+  color: #fff;
+}
+
+/* Empty state */
+.todo-list:empty::after {
+  content: "No todos yet. Add one above.";
+  display: block;
+  text-align: center;
+  padding: 80px 30px;
+  color: #888;
+  font-size: 18px;
+  font-weight: 300;
+  opacity: 0.6;
+}
+
+/* Custom Scrollbar */
+.todo-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.todo-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.todo-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+}
+
+.todo-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .app {
+    margin: 10px;
+    border-radius: 12px;
+  }
+  
+  h1 {
+    font-size: 2rem;
+    padding: 30px 20px;
+  }
+  
+  .add-form, .todo, .edit-form {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
